@@ -1,0 +1,185 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-dark:    #0d0f1a;
+  --card-bg:    #141628;
+  --border:     #1f2340;
+  --accent-on:  #f5c518;
+  --accent-off: #3a3d5c;
+  --text:       #e0e2f0;
+  --subtext:    #6b6f9a;
+  --glow:       rgba(245, 197, 24, 0.55);
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+/* ─── Header ─── */
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+header h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #a78bfa, #f5c518);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+header p {
+  margin-top: .4rem;
+  color: var(--subtext);
+  font-size: .95rem;
+  font-weight: 300;
+}
+
+/* ─── Card ─── */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 3rem 4rem;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,.5);
+}
+
+/* ─── Bulb ─── */
+.bulb-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .7rem;
+}
+
+.bulb-svg {
+  width: 110px;
+  height: 130px;
+  filter: drop-shadow(0 0 0px transparent);
+  transition: filter .5s ease;
+}
+.bulb-svg.on {
+  filter:
+    drop-shadow(0 0 18px var(--glow))
+    drop-shadow(0 0 45px var(--glow));
+}
+
+/* SVG internal pieces */
+.bulb-glass    { transition: fill .4s, opacity .4s; }
+.bulb-filament { transition: stroke .4s, opacity .4s; }
+.bulb-rays     { transition: opacity .4s; opacity: 0; }
+.bulb-svg.on  .bulb-glass    { fill: #f5c518; opacity: .92; }
+.bulb-svg.off .bulb-glass    { fill: #2e3158; opacity: .7; }
+.bulb-svg.on  .bulb-filament { stroke: #fff8c0; opacity: 1; }
+.bulb-svg.off .bulb-filament { stroke: #555;    opacity: .4; }
+.bulb-svg.on  .bulb-rays     { opacity: 1; }
+
+.status-label {
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: color .4s;
+}
+.status-label.on  { color: var(--accent-on); }
+.status-label.off { color: var(--subtext); }
+
+/* ─── Divider ─── */
+.divider {
+  width: 1px;
+  height: 140px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* ─── Toggle Button ─── */
+.btn-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.toggle-btn {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  background: var(--accent-off);
+  box-shadow:
+    0 0 0 6px #1a1d38,
+    0 0 0 8px var(--accent-off),
+    inset 0 -4px 8px rgba(0,0,0,.4);
+  transition: background .4s, box-shadow .4s, transform .12s;
+}
+.toggle-btn::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  transition: background .4s;
+}
+.toggle-btn .power-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.toggle-btn .power-icon svg {
+  width: 36px;
+  height: 36px;
+  stroke: rgba(255,255,255,.35);
+  transition: stroke .4s;
+}
+
+/* ON state */
+.toggle-btn.on {
+  background: var(--accent-on);
+  box-shadow:
+    0 0 0 6px #1a1d38,
+    0 0 0 8px var(--accent-on),
+    0 0 30px var(--glow),
+    inset 0 -4px 8px rgba(0,0,0,.3);
+}
+.toggle-btn.on::before         { background: rgba(255,255,255,.18); }
+.toggle-btn.on .power-icon svg { stroke: #fff; }
+
+.toggle-btn:active { transform: scale(.93); }
+
+.btn-label {
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--subtext);
+}
+
+/* ─── Footer ─── */
+footer {
+  margin-top: 2.5rem;
+  font-size: .8rem;
+  color: var(--subtext);
+  letter-spacing: .05em;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 540px) {
+  .card { flex-direction: column; gap: 2.5rem; padding: 2.5rem 2rem; }
+  .divider { width: 140px; height: 1px; }
+}

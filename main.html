@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Control de Foco | IoT Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/switch_control.css"/>
+</head>
+<body>
+
+  <header>
+    <h1>&#x26A1; Iluminación Con mi Foco</h1>
+    <p>Internet de las Cosas &middot; Demo interactivo</p>
+  </header>
+
+  <div class="card">
+
+    <!-- FOQUITO -->
+    <div class="bulb-wrap">
+      <svg class="bulb-svg off" id="bulb" viewBox="0 0 110 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Rayos de luz -->
+        <g class="bulb-rays" stroke="#f5c518" stroke-width="2.5" stroke-linecap="round">
+          <line x1="55" y1="6"  x2="55" y2="0"/>
+          <line x1="83" y1="16" x2="89" y2="10"/>
+          <line x1="94" y1="44" x2="102" y2="44"/>
+          <line x1="27" y1="16" x2="21"  y2="10"/>
+          <line x1="16" y1="44" x2="8"   y2="44"/>
+        </g>
+        <!-- Vidrio -->
+        <path class="bulb-glass"
+          d="M20 48 C20 24 38 10 55 10 C72 10 90 24 90 48 C90 63 82 74 73 80 L73 90 C73 93 70 96 67 96 L43 96 C40 96 37 93 37 90 L37 80 C28 74 20 63 20 48 Z"
+          fill="#2e3158" opacity=".7"/>
+        <!-- Filamento -->
+        <polyline class="bulb-filament"
+          points="44,88 44,72 51,64 59,72 67,64 67,88"
+          stroke="#555" stroke-width="2.2" stroke-linejoin="round" fill="none" opacity=".4"/>
+        <!-- Base -->
+        <rect x="37" y="96"  width="36" height="8" rx="3" fill="#22263d"/>
+        <rect x="37" y="104" width="36" height="8" rx="3" fill="#1a1d33"/>
+        <rect x="37" y="112" width="36" height="8" rx="3" fill="#22263d"/>
+        <!-- Ranuras base -->
+        <line x1="37" y1="100" x2="73" y2="100" stroke="#0d0f1a" stroke-width="1.2"/>
+        <line x1="37" y1="108" x2="73" y2="108" stroke="#0d0f1a" stroke-width="1.2"/>
+        <line x1="37" y1="116" x2="73" y2="116" stroke="#0d0f1a" stroke-width="1.2"/>
+        <!-- Punta -->
+        <rect x="48" y="120" width="14" height="8" rx="3" fill="#1a1d33"/>
+      </svg>
+      <span class="status-label off" id="statusLabel">Apagado</span>
+    </div>
+
+    <!-- Divisor -->
+    <div class="divider"></div>
+
+    <!-- BOTÓN -->
+    <div class="btn-wrap">
+      <button class="toggle-btn off" id="toggleBtn" aria-pressed="false" title="Encender / Apagar">
+        <span class="power-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v9"/>
+            <path d="M18.36 5.64a9 9 0 1 1-12.73 0"/>
+          </svg>
+        </span>
+      </button>
+      <span class="btn-label">Encender / Apagar</span>
+    </div>
+
+  </div>
+
+  <footer>IoT Demo &middot; 2026</footer>
+
+  <script>
+    const btn   = document.getElementById('toggleBtn');
+    const bulb  = document.getElementById('bulb');
+    const label = document.getElementById('statusLabel');
+    let   isOn  = false;
+
+    btn.addEventListener('click', () => {
+      isOn = !isOn;
+
+      btn.classList.toggle('on',   isOn);
+      btn.classList.toggle('off', !isOn);
+      btn.setAttribute('aria-pressed', isOn);
+
+      bulb.classList.toggle('on',   isOn);
+      bulb.classList.toggle('off', !isOn);
+
+      label.textContent = isOn ? 'Encendido' : 'Apagado';
+      label.classList.toggle('on',   isOn);
+      label.classList.toggle('off', !isOn);
+    });
+  </script>
+
+</body>
+</html>
